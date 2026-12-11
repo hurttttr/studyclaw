@@ -78,10 +78,13 @@ jobs:
         run: |
           OWNER_LOWER=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
           IMAGES="ghcr.io/${OWNER_LOWER}/studyclaw"
+          HAS_DOCKERHUB="false"
           if [ "${GITHUB_EVENT_NAME}" != "pull_request" ] && [ -n "${DOCKERHUB_USERNAME}" ] && [ -n "${DOCKERHUB_TOKEN}" ]; then
             DH_USER_LOWER=$(echo "${DOCKERHUB_USERNAME}" | tr '[:upper:]' '[:lower:]')
             IMAGES="${IMAGES}"$'\n'"${DH_USER_LOWER}/studyclaw"
+            HAS_DOCKERHUB="true"
           fi
+          echo "has_dockerhub=${HAS_DOCKERHUB}" >> "${GITHUB_OUTPUT}"
           {
             echo "list<<EOF"
             echo "${IMAGES}"
@@ -106,7 +109,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Docker Login (Docker Hub)
-        if: ${{ github.event_name != 'pull_request' && secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        if: github.event_name != 'pull_request' && steps.images.outputs.has_dockerhub == 'true'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -129,6 +132,18 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name != 'pull_request'
     steps:
+      - name: Check Docker Hub credentials
+        id: check
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          if [ -n "${DOCKERHUB_USERNAME}" ] && [ -n "${DOCKERHUB_TOKEN}" ]; then
+            echo "has_dockerhub=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "has_dockerhub=false" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Docker Login (GHCR)
         uses: docker/login-action@v3
         with:
@@ -137,7 +152,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Docker Login (Docker Hub)
-        if: ${{ secrets.DOCKERHUB_USERNAME != '' && secrets.DOCKERHUB_TOKEN != '' }}
+        if: steps.check.outputs.has_dockerhub == 'true'
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
