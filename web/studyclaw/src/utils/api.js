@@ -5,17 +5,14 @@ let http = new Http({
     timeout: 30000
 });
 
-let base = process.env.REACT_APP_BASE_URL
+let base = process.env.REACT_APP_BASE_URL || "";
 
-export async function getLink(){
-    console.log(http)
-    let data = await http.get(base+"/sign/");
-    console.log(data.data.data.sign)
-    let resp = await http.get(base+"/login/user/qrcode/generate")
-    console.log(resp.data.result)
-    let codeURL = "https://login.xuexi.cn/login/qrcommit?showmenu=false&code="+
-        resp.data.result+"&appId=dingoankubyrfkttorhpou"
-    return {"url":codeURL, "sign":data.data.data.sign,"code":resp.data.result}
+export async function getLink() {
+    let data = await http.get(base + "/sign/");
+    let resp = await http.get(base + "/login/user/qrcode/generate");
+    let codeURL = "https://login.xuexi.cn/login/qrcommit?showmenu=false&code=" +
+        resp.data.result + "&appId=dingoankubyrfkttorhpou";
+    return { "url": codeURL, "sign": data.data.data.sign, "code": resp.data.result };
 }
 
 export async function checkToken() {

@@ -11,18 +11,18 @@ class Router extends Component<any, any> {
     constructor(props: any) {
         super(props);
         this.state = {
-            img: "你還未取得登入連結"
+            img: "你还未取得登录链接"
         };
     }
 
 
     render() {
-        let login = <AddUser/>;
+        let login = <AddUser />;
 
-        let userList = <Users data={"12"} level={this.props.level}/>;
-        let config = <Config/>
-        let help = <Help/>
-        let log = <Log/>
+        let userList = <Users level={this.props.level} />;
+        let config = <Config />;
+        let help = <Help />;
+        let log = <Log />;
         if (this.props.data === "login") {
             return login;
         } else if (this.props.data === "user_list") {

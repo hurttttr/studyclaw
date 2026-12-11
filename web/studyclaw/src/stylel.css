@@ -80,7 +80,7 @@
 .login-eyebrow {
   display: inline-flex;
   margin-bottom: 22px;
-  font-family: "Manrope", "Noto Sans TC", sans-serif;
+  font-family: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.24em;
@@ -91,10 +91,10 @@
 .login-aside h1 {
   margin: 0;
   max-width: 640px;
-  font-family: "Noto Sans TC", sans-serif;
-  font-size: clamp(38px, 5vw, 64px);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(32px, 4.4vw, 52px);
   font-weight: 800;
-  line-height: 1.02;
+  line-height: 1.12;
   letter-spacing: 0.02em;
   color: var(--ink-950);
 }
@@ -124,10 +124,10 @@
 
 .login-aside__metrics strong {
   display: block;
-  font-family: "Manrope", "Noto Sans TC", sans-serif;
-  font-size: 32px;
+  font-family: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
   color: var(--ink-950);
 }
 
@@ -213,8 +213,8 @@
 .login-card__header h2,
 .guide-panel h2 {
   margin: 0;
-  font-family: "Noto Sans TC", sans-serif;
-  font-size: clamp(30px, 4vw, 40px);
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(28px, 3.6vw, 36px);
   font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--ink-950);
@@ -242,12 +242,41 @@
 }
 
 .login-field span {
-  font-family: "Manrope", "Noto Sans TC", sans-serif;
+  font-family: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--red-700);
+}
+
+.login-password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-password-wrap input {
+  width: 100%;
+  padding-right: 68px;
+}
+
+.login-password-toggle {
+  position: absolute;
+  right: 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink-700);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.login-password-toggle:hover {
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--ink-950);
 }
 
 .login-field input {

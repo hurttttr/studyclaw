@@ -334,7 +334,7 @@ func stopStudy() gin.HandlerFunc {
 		if core == nil {
 			ctx.JSON(400, Resp{
 				Code:    400,
-				Message: "該用戶未在學習中",
+				Message: "该用户未在学习中",
 				Data:    "",
 				Success: false,
 				Error:   "user not studying",
@@ -345,7 +345,7 @@ func stopStudy() gin.HandlerFunc {
 		state.Delete(uid)
 		ctx.JSON(200, Resp{
 			Code:    200,
-			Message: "已停止學習",
+			Message: "已停止学习",
 			Data:    "",
 			Success: true,
 			Error:   "",
