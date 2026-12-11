@@ -1,7 +1,8 @@
 version: "3.5"
 services:
   studyclaw:
-    image: ghcr.io/legolasljl/studyclaw:latest
+    # 若使用 Docker Hub 镜像，可改为 <你的DockerHub用户名>/studyclaw:latest
+    image: ghcr.io/hurttttr/studyclaw:latest
     # 容器名
     container_name: studyclaw
     environment:
