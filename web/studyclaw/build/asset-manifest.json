@@ -1,8 +1,8 @@
 {
   "files": {
-    "main.css": "/studyclaw/static/css/main.bd824fb2.css",
-    "main.js": "/studyclaw/static/js/main.335940c6.js",
-    "static/js/453.2f790139.chunk.js": "/studyclaw/static/js/453.2f790139.chunk.js",
+    "main.css": "/studyclaw/static/css/main.8c6d0870.css",
+    "main.js": "/studyclaw/static/js/main.e5b017c0.js",
+    "static/js/453.b7c5b780.chunk.js": "/studyclaw/static/js/453.b7c5b780.chunk.js",
     "static/media/la-brands-400.svg": "/studyclaw/static/media/la-brands-400.331115337bc9be66667a.svg",
     "static/media/la-solid-900.svg": "/studyclaw/static/media/la-solid-900.0f874d69730f8631d632.svg",
     "static/media/la-solid-900.eot": "/studyclaw/static/media/la-solid-900.4184d740eae2fb727bfe.eot",
@@ -19,12 +19,12 @@
     "static/media/la-regular-400.woff": "/studyclaw/static/media/la-regular-400.aa859c0d08b8193d6586.woff",
     "static/media/la-regular-400.woff2": "/studyclaw/static/media/la-regular-400.8dc1cedf1f4987f82b72.woff2",
     "index.html": "/studyclaw/index.html",
-    "main.bd824fb2.css.map": "/studyclaw/static/css/main.bd824fb2.css.map",
-    "main.335940c6.js.map": "/studyclaw/static/js/main.335940c6.js.map",
-    "453.2f790139.chunk.js.map": "/studyclaw/static/js/453.2f790139.chunk.js.map"
+    "main.8c6d0870.css.map": "/studyclaw/static/css/main.8c6d0870.css.map",
+    "main.e5b017c0.js.map": "/studyclaw/static/js/main.e5b017c0.js.map",
+    "453.b7c5b780.chunk.js.map": "/studyclaw/static/js/453.b7c5b780.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.bd824fb2.css",
-    "static/js/main.335940c6.js"
+    "static/css/main.8c6d0870.css",
+    "static/js/main.e5b017c0.js"
   ]
 }
